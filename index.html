@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CACC: las cuentas del club, a la vista</title>
+<meta name="description" content="Recorrido por el Sistema Administrativo del Club Camioneros de Córdoba: el problema, cómo lo hicimos en equipo, la integración con el Portal Deportivo y una demo para probar.">
+<link rel="icon" href="assets/escudo.png">
+<link rel="stylesheet" href="assets/estilos.css">
+<link rel="stylesheet" href="assets/viaje.css">
+<link rel="stylesheet" href="assets/video.css">
+</head>
+<body>
+
+<div class="fondo" aria-hidden="true">
+  <i class="mancha m1"></i><i class="mancha m2"></i><i class="mancha m3"></i>
+  <img class="marca-agua" src="assets/escudo.png" alt="">
+  <canvas id="campo"></canvas>
+</div>
+
+<header class="barra" id="barra">
+  <a class="barra-marca" href="#inicio">
+    <img src="assets/escudo.png" alt="Escudo del Club Camioneros de Córdoba" width="34" height="32">
+    <span>Sistema Administrativo CACC</span>
+  </a>
+  <nav aria-label="Capítulos">
+    <a href="#inicio" data-bloque="0">Introducción</a>
+    <a href="#proyecto" data-bloque="1">El proyecto</a>
+    <a href="#tecnologias" data-bloque="2">Desarrollo</a>
+    <a href="#impacto" data-bloque="3">Resultados</a>
+    <a href="#gracias" data-bloque="4">Cierre</a>
+    <a class="barra-demo" href="#demo">Probar la demo</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+<!-- ============ INICIO ============ -->
+<section class="escena" data-bloque="0" id="inicio" data-nombre="Inicio">
+  <div class="escena-rollo"><div class="escena-centro portada">
+    <div class="portada-texto">
+      <h1>Las cuentas del club, a la vista.</h1>
+      <p class="bajada">El Club Atlético Camioneros de Córdoba llevaba alumnos, cuotas, pagos y deudas en un Excel. Lo convertimos en un sistema donde cada operación dice quién la hizo, cuándo y cómo.</p>
+      <div class="acciones">
+        <button class="boton" type="button" data-ir="+1">Empezar el recorrido</button>
+        <a class="enlace" href="#demo">Ir directo a la demo</a>
+        <button class="enlace" type="button" data-video="sistema">Ver el video del sistema</button>
+      </div>
+      <p class="pista"><i aria-hidden="true"></i>Seguí bajando con el scroll: la página te lleva.</p>
+    </div>
+    <figure class="lente" aria-label="Comparación entre la planilla de Excel y el sistema">
+      <div class="lente-marco" id="lenteMarco">
+        <div class="capa capa-excel" id="capaExcel" aria-hidden="true"></div>
+        <div class="capa capa-sistema" id="capaSistema"></div>
+        <i class="aro" aria-hidden="true"></i>
+      </div>
+      <figcaption><span class="solo-puntero">Mové el cursor sobre la planilla.</span><span class="solo-tactil">Tocá la planilla.</span> Debajo del vidrio está el mismo dato, ya ordenado. Los nombres son inventados.</figcaption>
+    </figure>
+  </div></div>
+</section>
+
+<!-- ============ EQUIPO ============ -->
+<section class="escena" data-bloque="0" id="equipo" data-nombre="El equipo">
+  <div class="escena-rollo"><div class="escena-centro">
+    <div class="tramo-cab">
+      <h2>Quiénes somos</h2>
+      <p>Cinco estudiantes de la Tecnicatura Superior en Desarrollo de Software del Instituto Superior Cura Gabriel Brochero. Este es nuestro Proyecto Final Integrador.</p>
+    </div>
+    <ul class="personas" data-hijos>
+      <li class="vidrio inclina"><span class="sigla">MA</span><div><h3>Monelli Alexander</h3><p>Product Owner, Backend</p></div></li>
+      <li class="vidrio inclina"><span class="sigla">RO</span><div><h3>Reinoso Octavio</h3><p>Backend</p></div></li>
+      <li class="vidrio inclina"><span class="sigla">DF</span><div><h3>Diaz Ruarte Francisco</h3><p>Scrum Master, Backend, DevOps</p></div></li>
+      <li class="vidrio inclina"><span class="sigla">GJ</span><div><h3>Galera Joel</h3><p>QA, Frontend</p></div></li>
+      <li class="vidrio inclina"><span class="sigla">BL</span><div><h3>Blaser Laura</h3><p>Frontend, Diseño UX/UI</p></div></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ PROYECTO ============ -->
+<section class="escena" data-bloque="1" id="proyecto" data-nombre="El proyecto">
+  <div class="escena-rollo"><div class="escena-centro apr">
+    <div class="tramo-cab">
+      <h2>Sistema Administrativo CACC</h2>
+      <p>Una aplicación web para que la administración del club lleve cuotas, pagos, deudas y becas en un solo lugar.</p>
+    </div>
+    <article class="vidrio apr-panel ficha">
+      <dl>
+        <div><dt>Tipo de software</dt><dd>Aplicación web de gestión administrativa, de uso interno, con acceso por roles.</dd></div>
+        <div><dt>Cliente</dt><dd>Club Atlético Camioneros de Córdoba.</dd></div>
+        <div><dt>Necesidad</dt><dd>Reemplazar el Excel donde el club llevaba alumnos, responsables, pagos y deudas.</dd></div>
+        <div><dt>Objetivo principal</dt><dd>Unificar la gestión administrativa del club en una sola plataforma, donde cada operación deje registro de quién la hizo, cuándo y cómo.</dd></div>
+        <div><dt>Quién lo usa</dt><dd>El personal administrativo, con dos roles: Superadmin y Administrador.</dd></div>
+      </dl>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="escena" data-bloque="1" id="problema" data-nombre="El problema">
+  <div class="escena-rollo"><div class="escena-centro">
+    <div class="tramo-cab">
+      <h2>Una planilla que ya no alcanzaba</h2>
+      <p>Toda la administración vivía en un Excel dividido por categorías: alumnos, responsables, pagos, deudas y cuotas a medio pagar. Funcionó mientras el club era chico.</p>
+    </div>
+    <ul class="dolores" data-hijos>
+      <li class="vidrio inclina"><h3>Información repartida</h3><p>Cada categoría tenía su hoja. No había una mirada única del club y un mismo chico podía aparecer dos veces.</p></li>
+      <li class="vidrio inclina"><h3>Sin autor ni fecha</h3><p>No quedaba registro de quién cargaba o modificaba un pago, ni cuándo lo hacía.</p></li>
+      <li class="vidrio inclina"><h3>Deuda difícil de leer</h3><p>Saber rápido quién debía, cuánto y desde qué mes llevaba revisar hoja por hoja.</p></li>
+      <li class="vidrio inclina"><h3>Beneficios a mano</h3><p>Las cuotas parciales, las becas y los descuentos se seguían con notas en una columna.</p></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ TECNOLOGÍAS ============ -->
+<section class="escena" data-bloque="2" id="tecnologias" data-nombre="Las tecnologías">
+  <div class="escena-rollo"><div class="escena-centro">
+    <div class="tramo-cab">
+      <h2>Con qué lo construimos y por qué</h2>
+    </div>
+    <ul class="tec" data-hijos>
+      <li class="vidrio inclina"><h3>Angular y TypeScript</h3><p class="tec-uso">La interfaz</p><p>Nueve pantallas que comparten componentes. El tipado nos avisó de errores antes de probar, y es el framework que trabajamos en la carrera.</p></li>
+      <li class="vidrio inclina"><h3>.NET 9 y C#</h3><p class="tec-uso">La API</p><p>Las reglas de pagos y aranceles viven en una capa propia, separada de los datos y de la pantalla. Así se puede cambiar una sin romper las otras.</p></li>
+      <li class="vidrio inclina"><h3>SQL Server</h3><p class="tec-uso">La base de datos</p><p>Los pagos necesitan transacciones y un historial que no se pierda. Es el mismo motor que usa el Portal Deportivo, lo que hizo posible la base única.</p></li>
+      <li class="vidrio inclina"><h3>JWT y roles</h3><p class="tec-uso">El acceso</p><p>Un solo inicio de sesión que vale en los dos portales, y cada rol ve únicamente lo que le corresponde.</p></li>
+      <li class="vidrio inclina"><h3>Git y GitHub</h3><p class="tec-uso">El código</p><p>Cinco personas trabajando en paralelo con ramas, y un canal ordenado para proponerle cambios al otro equipo.</p></li>
+      <li class="vidrio inclina"><h3>Jira</h3><p class="tec-uso">La gestión</p><p>El tablero donde se ve qué hace cada uno, qué falta y qué está trabado.</p></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="escena" data-bloque="2" id="proceso" data-nombre="La metodología" data-pasos="5">
+  <div class="escena-rollo"><div class="escena-centro">
+    <div class="tramo-cab">
+      <h2>Cómo trabajamos</h2>
+      <p>Metodología ágil con Scrum: sprints, un rol para cada uno, el tablero en Jira y una reunión diaria corta. El desarrollo tuvo cinco etapas.</p>
+    </div>
+    <div class="proceso">
+      <div class="vidrio proceso-foco" aria-live="polite">
+        <span class="proceso-num" id="pNum">1</span>
+        <div><h3 id="pTit"></h3><p id="pTxt"></p></div>
+      </div>
+      <div class="proceso-via" id="pVia" role="tablist" aria-label="Pasos del proyecto"><i class="proceso-linea"><b id="pAvance"></b></i></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ DESAFÍOS ============ -->
+<section class="escena" data-bloque="2" id="desafios" data-nombre="Los desafíos" data-pasos="2">
+  <div class="escena-rollo"><div class="escena-centro apr">
+    <div class="apr-izq" data-hijos>
+      <div class="tramo-cab">
+        <h2>El desafío más grande no fue técnico</h2>
+        <p>Nuestro sistema tenía que funcionar junto al Portal Deportivo, que desarrolla otro equipo para el mismo club.</p>
+      </div>
+      <div class="apr-via" id="dfVia" role="tablist" aria-label="Desafíos del proyecto"></div>
+    </div>
+    <article class="vidrio apr-panel" id="dfPanel" role="tabpanel" aria-live="polite"></article>
+  </div></div>
+</section>
+
+<!-- ============ INTEGRACIÓN ============ -->
+<section class="escena" data-bloque="2" id="integracion" data-nombre="La solución" data-pasos="5">
+  <div class="escena-rollo"><div class="escena-centro int">
+    <div class="int-izq" data-hijos>
+      <div class="tramo-cab">
+        <h2>Cómo quedó resuelto: dos portales, una sola base</h2>
+        <p>El Portal Deportivo carga jugadores y genera el QR de ingreso. El nuestro lleva las finanzas. Tenían que hablar entre sí sin pisarse.</p>
+      </div>
+      <div class="acuerdo-via" id="aVia" role="tablist" aria-label="Acuerdos de la integración"></div>
+      <article class="vidrio acuerdo" id="aPanel" role="tabpanel" aria-live="polite"></article>
+    </div>
+    <div class="puente">
+      <div class="vidrio inclina hoja hoja-dep">
+        <h3>Portal Deportivo</h3><p class="hoja-quien">Otro equipo</p>
+        <ul><li>Da de alta a las personas</li><li>Jugadores, staff y categorías</li><li>QR para entrenamientos y partidos</li></ul>
+      </div>
+      <div class="nucleo"><img src="assets/escudo.png" alt="" width="52" height="50"><strong>Base única</strong><span>Un solo inicio de sesión por DNI</span></div>
+      <div class="vidrio inclina hoja hoja-adm">
+        <h3>Portal Administrativo</h3><p class="hoja-quien">Nuestro equipo</p>
+        <ul><li>Habilita quién puede entrar</li><li>Cuotas, pagos, becas y aranceles</li><li>Responde si un jugador está al día</li></ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ EL SISTEMA REAL (video en vivo) ============ -->
+<section class="escena" data-bloque="2" id="funcionando" data-nombre="El sistema real">
+  <div class="escena-rollo"><div class="escena-centro video-escena">
+    <div class="tramo-cab">
+      <h2>El sistema real, funcionando</h2>
+      <p>Las pantallas del Portal Administrativo tal como las usa el club, grabadas del sistema terminado.</p>
+    </div>
+    <figure class="vidrio pantalla" style="--rn: 1.7778" data-video="sistema" aria-label="Video del Portal Administrativo">
+      <video muted loop playsinline preload="metadata" data-src="assets/sistema.mp4" data-inicio="2.95" data-corte="3.1" aria-hidden="true"></video>
+      <button class="pantalla-abrir" type="button" data-video="sistema">Ver en pantalla grande</button>
+    </figure>
+  </div></div>
+</section>
+
+<!-- ============ DEMO ============ -->
+<section class="escena" data-bloque="2" id="demo" data-nombre="La demo">
+  <div class="escena-rollo"><div class="escena-centro">
+    <div class="tramo-cab demo-cab">
+      <h2>Probalo vos</h2>
+      <p>Jugadores inventados, nada se guarda. Registrá un pago o asigná una beca y mirá cómo cambia el ingreso con QR.</p>
+      <button class="boton boton-video" type="button" data-video="sistema">Ver el video del sistema</button>
+    </div>
+    <div class="banco" data-hijos>
+      <div class="vidrio app" id="app">
+        <div class="app-cab">
+          <div class="app-titulo"><img src="assets/escudo.png" alt="" width="26" height="24"><span>Portal Administrativo</span></div>
+          <div class="rol" role="group" aria-label="Entrar como">
+            <span>Entrar como</span>
+            <div class="rol-seg" id="rol">
+              <button type="button" data-rol="super" aria-pressed="true">Superadmin</button>
+              <button type="button" data-rol="admin" aria-pressed="false">Administrador</button>
+            </div>
+          </div>
+        </div>
+        <div class="app-pest" id="pestanas" role="tablist" aria-label="Pantallas de la demo"></div>
+        <div class="app-cuerpo" id="vista" role="tabpanel" aria-live="polite"></div>
+      </div>
+      <div class="tel">
+        <div class="tel-cab">Portal Deportivo<br><strong>Ingreso con QR</strong></div>
+        <label class="tel-campo">Jugador<select id="qrJugador"></select></label>
+        <button class="qr" id="qrBoton" type="button" aria-label="Escanear el QR del jugador elegido">
+          <span class="qr-dibujo" id="qrDibujo" aria-hidden="true"></span><span class="qr-rayo" aria-hidden="true"></span>
+        </button>
+        <p class="tel-ayuda">Tocá el código para escanearlo.</p>
+        <div class="tel-res" id="qrRes" aria-live="polite"></div>
+        <pre class="tel-json" id="qrJson" aria-label="Respuesta que recibe el Portal Deportivo"></pre>
+        <p class="tel-ayuda">El Deportivo recibe solo el estado, sin importes.</p>
+      </div>
+    </div>
+    <button class="enlace reinicio" id="reiniciar" type="button">Volver a empezar la demo</button>
+  </div></div>
+</section>
+
+<!-- ============ IMPACTO ============ -->
+<section class="escena" data-bloque="3" id="impacto" data-nombre="El impacto">
+  <div class="escena-rollo"><div class="escena-centro">
+    <div class="tramo-cab">
+      <h2>Lo que cambia para el club</h2>
+      <p>Cada problema de la planilla tiene ahora una respuesta en el sistema.</p>
+    </div>
+    <ul class="dolores cambios" data-hijos>
+      <li class="vidrio inclina"><p class="antes">Información repartida en hojas</p><h3>Todo el club en una pantalla</h3><p>El Resumen General muestra recaudación, cuotas pagas y jugadores habilitados.</p></li>
+      <li class="vidrio inclina"><p class="antes">Pagos sin autor ni fecha</p><h3>Cada operación con responsable</h3><p>Queda registrado quién cargó cada pago, a qué hora y con qué medio.</p></li>
+      <li class="vidrio inclina"><p class="antes">Deuda difícil de leer</p><h3>Deudores en una lista</h3><p>Ordenados de mayor a menor, con el detalle por mes y reportes en PDF o CSV.</p></li>
+      <li class="vidrio inclina"><p class="antes">Becas anotadas a mano</p><h3>Beneficios que se aplican solos</h3><p>La beca o el descuento se refleja en la cuota sin que nadie haga la cuenta.</p></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ SISTEMA ============ -->
+<section class="escena" data-bloque="3" id="sistema" data-nombre="Los logros">
+  <div class="escena-rollo"><div class="escena-centro mapa">
+    <div class="mapa-izq" data-hijos>
+      <div class="tramo-cab">
+        <h2>Lo que logramos: nueve pantallas funcionando</h2>
+        <p>Elegí una pantalla para ver qué resuelve.</p>
+      </div>
+      <article class="vidrio mapa-panel" id="mapaPanel" role="tabpanel" aria-live="polite"></article>
+      <p class="nota-pie">También logramos la integración con el Portal Deportivo y 415 pruebas automáticas. Y un asistente propio, que viene a continuación.</p>
+    </div>
+    <div class="mapa-lista" id="mapaLista" role="tablist" aria-label="Pantallas del sistema"></div>
+  </div></div>
+</section>
+
+<!-- ============ EL DT ADMINISTRATIVO (video en vivo) ============ -->
+<section class="escena" data-bloque="3" id="dt" data-nombre="El DT Administrativo">
+  <div class="escena-rollo"><div class="escena-centro video-escena">
+    <div class="tramo-cab">
+      <h2>El DT Administrativo</h2>
+      <p>Un asistente dentro del portal: explica cada pantalla paso a paso, lleva a donde hay que ir y, cuando le agradecen, responde con humor de cancha.</p>
+    </div>
+    <figure class="vidrio pantalla" style="--rn: 1.7778" data-video="dt" aria-label="Video del DT Administrativo">
+      <video muted loop playsinline preload="metadata" data-src="assets/dt-administrativo.mp4" data-inicio="2.85" data-corte="3.1" aria-hidden="true"></video>
+      <button class="pantalla-abrir" type="button" data-video="dt">Ver en pantalla grande</button>
+    </figure>
+  </div></div>
+</section>
+
+<!-- ============ APRENDIZAJES ============ -->
+<section class="escena" data-bloque="3" id="aprendizajes" data-nombre="Los aprendizajes" data-pasos="3">
+  <div class="escena-rollo"><div class="escena-centro apr">
+    <div class="apr-izq" data-hijos>
+      <div class="tramo-cab">
+        <h2>Lo que no se ve en el código</h2>
+        <p>Lo que aprendimos, cada uno y como grupo.</p>
+      </div>
+      <div class="apr-via" id="apVia" role="tablist" aria-label="Aprendizajes del equipo"></div>
+    </div>
+    <article class="vidrio apr-panel" id="apPanel" role="tabpanel" aria-live="polite"></article>
+  </div></div>
+</section>
+
+<!-- ============ REFLEXIÓN Y AGRADECIMIENTOS ============ -->
+<section class="escena" data-bloque="4" id="gracias" data-nombre="El cierre">
+  <div class="escena-rollo"><div class="escena-centro apr">
+    <div class="tramo-cab">
+      <h2>Nuestra primera experiencia profesional</h2>
+      <p>Por primera vez trabajamos para alguien que iba a usar de verdad lo que hacíamos: con un cliente que esperaba respuestas, con otro equipo del que dependíamos y con decisiones que hubo que explicar y defender.</p>
+      <p>Nos llevamos algo más que un sistema terminado: sabemos cómo se trabaja cuando el resultado le importa a otro.</p>
+    </div>
+    <article class="vidrio apr-panel ficha">
+      <h3>Gracias</h3>
+      <dl>
+        <div><dt>A nuestros docentes</dt><dd>Por acompañarnos y exigirnos durante toda la carrera.</dd></div>
+        <div><dt>A nuestros compañeros</dt><dd>En especial al equipo del Portal Deportivo, con quienes compartimos el cliente y el desafío.</dd></div>
+        <div><dt>A nuestras familias</dt><dd>Por el tiempo y la paciencia.</dd></div>
+        <div><dt>Al club</dt><dd>Por abrirnos la puerta y confiarnos su administración.</dd></div>
+      </dl>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ INVITACIÓN ============ -->
+<section class="escena" data-bloque="4" id="probar" data-nombre="Probalo vos">
+  <div class="escena-rollo"><div class="escena-centro cierre">
+    <div class="cierre-hueco" aria-hidden="true"><img src="assets/escudo.png" alt="" width="150" height="143"></div>
+    <p class="cierre-frase">Ahora probalo vos.</p>
+    <div class="vidrio invita">
+      <div class="invita-qr" id="invitaQr" role="img" aria-label="Código QR para abrir la demo"></div>
+      <div class="invita-txt">
+        <p id="invitaTxt">Escaneá el código con el celular para abrir la demo.</p>
+        <a class="boton" href="#demo">Abrir la demo acá</a>
+      </div>
+    </div>
+    <p class="cierre-pie">Sistema Administrativo CACC. Proyecto Final Integrador, Tecnicatura Superior en Desarrollo de Software, Instituto Superior Cura Gabriel Brochero, 2026.</p>
+    <p class="derechos">© 2026 Monelli Alexander, Reinoso Octavio, Diaz Ruarte Francisco, Galera Joel y Blaser Laura. Todos los derechos reservados.</p>
+  </div></div>
+</section>
+
+</main>
+
+<div class="muelle" id="muelle">
+  <button class="muelle-atras" id="atras" type="button" aria-label="Volver al paso anterior">Anterior</button>
+  <div class="muelle-tramos" id="tramos" aria-label="Avance del recorrido"></div>
+  <button class="boton muelle-seguir" id="seguir" type="button"><small id="seguirPre">Seguir</small><span id="seguirTxt"></span></button>
+</div>
+
+<script src="assets/escudo-puntos.js"></script>
+<script src="assets/qr.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/viaje.js"></script>
+<script src="assets/video.js"></script>
+</body>
+</html>
