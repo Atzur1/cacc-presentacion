@@ -193,9 +193,8 @@ html, body { height: 100%; overflow: hidden; }
 .cierre-hueco { height: min(32vh, 300px); }
 .cierre-frase { margin-bottom: 20px; }
 .invita { display: inline-flex; align-items: center; gap: 26px; padding: 18px 28px 18px 18px; text-align: left; }
-.invita-qr { width: 148px; height: 148px; flex: none; border-radius: 12px; overflow: hidden; background: #fff; }
-.invita-qr svg { display: block; width: 100%; height: 100%; }
-.invita-qr.sin-qr { display: grid; place-items: center; border: 2px dashed rgba(12,42,25,.3); background: rgba(255,255,255,.5); color: var(--tinta-2); font-family: var(--titulos); font-size: 28px; }
+.invita-qr { width: 240px; height: 240px; flex: none; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 10px 28px -16px rgba(10,60,30,.55); }
+.invita-qr img { display: block; width: 100%; height: 100%; }
 .invita-txt { max-width: 300px; } .invita-txt p { margin-bottom: 14px; font-size: 17px; }
 .cierre-pie { margin-top: 18px; font-size: 15px; }
 @media (max-width: 1020px) { .tec { grid-template-columns: 1fr 1fr; } #equipo .personas { grid-template-columns: 1fr 1fr; } }

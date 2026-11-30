@@ -270,16 +270,5 @@
     requestAnimationFrame(cuadro);
   }
 
-  /* QR de la invitación: apunta a esta misma página, a la demo.
-     Para llevarlo a otro lado (por ejemplo el sistema publicado), poné la dirección en <body data-qr="https://..."> */
-  (function () {
-    var url = document.body.dataset.qr || (/^https?:/.test(location.protocol) ? location.origin + location.pathname + '#demo' : '');
-    var caja = $('#invitaQr');
-    if (!url || !window.cacQR) { caja.classList.add('sin-qr'); caja.textContent = 'QR'; $('#invitaTxt').textContent = 'El código aparece cuando la página esté publicada en internet. Mientras tanto, la demo se abre desde este botón.'; return; }
-    var m = window.cacQR(url), n = m.length, d = '';
-    for (var f = 0; f < n; f++) for (var c = 0; c < n; c++) if (m[f][c]) d += 'M' + (c + 2) + ' ' + (f + 2) + 'h1v1h-1z';
-    caja.innerHTML = '<svg viewBox="0 0 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#0c2a19"/></svg>';
-  })();
-
   irAHash(true);
 })();
