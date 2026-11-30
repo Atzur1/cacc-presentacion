@@ -1,0 +1,36 @@
+/* Ajustes para celular: zonas de toque, modo horizontal y reproductor de video.
+   Se carga al final, después de los demás estilos. */
+
+/* ---------- Zonas de toque: un dedo es menos preciso que un mouse (mínimo recomendado, 44 px) ---------- */
+@media (pointer: coarse) {
+  .enlace { padding: 12px 6px; }
+  .proceso-via button { min-height: 44px; }                                   /* los cinco pasos de "Cómo trabajamos" */
+  .acuerdo-via button { height: 44px; padding: 19px 0; }                      /* barras de los acuerdos de la integración */
+  .app-pest button { min-height: 44px; }                                      /* pestañas de la demo */
+  .rol-seg button { min-height: 40px; }                                       /* Superadmin / Administrador */
+  .mapa-lista button { min-height: 44px; }                                    /* lista de pantallas de "Lo que logramos" */
+  .mini { min-height: 38px; padding-inline: 14px; }
+  .boton-video, .pantalla-abrir { min-height: 44px; }
+}
+
+/* ---------- Celular en horizontal: poco alto, así que las barras fijas se achican ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .barra { top: 6px; padding: 5px 8px 5px 14px; }
+  .escena-rollo { padding-top: 66px !important; padding-bottom: 70px !important; }
+  .muelle { bottom: 6px; padding: 4px 4px 4px 14px; gap: 10px; }
+  .muelle-tramos { display: none; }
+  .muelle-seguir { padding: 6px 18px 7px; min-width: 0; }
+  .muelle-seguir small { display: none; }
+  .pantalla { width: min(100%, 520px); min-width: 0; }
+}
+
+/* ---------- Reproductor de video en el celular ---------- */
+@media (hover: none), (max-width: 700px) { .video-ayuda { display: none; } }   /* los atajos de teclado no sirven en el celular */
+@media (max-height: 520px) {
+  .video-capa { padding: 6px; }
+  .video-marco { gap: 6px; }
+  .video-barra { width: min(100%, calc((100vh - 62px) * var(--rn, 1.78))); gap: 8px; flex-wrap: nowrap; }
+  .video-tabs button { padding: 5px 12px; font-size: 14px; }
+  .video-cerrar { padding: 5px 14px; font-size: 14px; }
+  .video-caja { width: min(100%, calc((100vh - 62px) * var(--rn))); border-radius: 12px; }
+}
