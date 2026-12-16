@@ -33,3 +33,15 @@ body.en-video .muelle { opacity: 0; visibility: hidden; }
 .pantalla-pie { margin: 14px auto 0; text-align: center; font-size: 16px; color: var(--tinta-2); }
 @media (max-height: 760px) { .pantalla { width: min(100%, calc((100vh - 330px) * var(--rn))); } }
 .pantalla[data-video="dt"] .pantalla-abrir { right: auto; left: 16px; }
+
+/* ---------- Botón de la música de fondo del cierre ---------- */
+.musica-boton { position: fixed; z-index: 22; top: 84px; right: max(14px, calc((100vw - var(--ancho)) / 2 + 4px)); min-height: 44px; padding: 8px 20px; border-radius: 999px; font-size: 15px; color: var(--tinta); cursor: pointer;
+  background: rgba(255,255,255,.66); border: 1px solid var(--vidrio-borde); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 12px 30px -16px rgba(10,60,30,.6); transition: background .2s, transform .2s; }
+.musica-boton:hover { background: #fff; transform: translateY(-1px); }
+.musica-boton[hidden] { display: none; }
+.musica-boton[aria-pressed="false"] { color: var(--tinta-2); }
+.musica-boton.musica-aviso { background: var(--bosque); color: #fff; animation: musica-pulso 1.6s ease-in-out infinite; }
+@keyframes musica-pulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(22,160,58,.55); } 50% { box-shadow: 0 0 0 12px rgba(22,160,58,0); } }
+body.en-video .musica-boton { display: none; }
+@media (max-width: 560px) { .musica-boton { top: 76px; right: 12px; padding: 8px 16px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .musica-boton.musica-aviso { animation: none; } }

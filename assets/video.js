@@ -25,7 +25,7 @@
     '<div class="video-tabs" role="tablist" aria-label="Elegir video">' +
     ORDEN.map(function (k) { return '<button type="button" role="tab" data-k="' + k + '">' + FUENTES[k].nombre + '</button>'; }).join('') +
     '</div>' +
-    '<span class="video-ayuda">Espacio: pausa · F: pantalla completa · 1 / 2: cambiar de video · Esc: cerrar</span>' +
+    '<span class="video-ayuda">Espacio: pausa · M: silenciar · F: pantalla completa · 1 / 2: cambiar de video · Esc: cerrar</span>' +
     '<button type="button" class="video-cerrar" id="vCerrar" aria-label="Cerrar el video">Cerrar</button>' +
     '</div>' +
     '<div class="video-caja" id="vCaja"><video id="vPlayer" controls playsinline preload="auto"></video>' +
