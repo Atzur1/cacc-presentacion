@@ -45,3 +45,4 @@ body.en-video .muelle { opacity: 0; visibility: hidden; }
 body.en-video .musica-boton { display: none; }
 @media (max-width: 560px) { .musica-boton { top: 76px; right: 12px; padding: 8px 16px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .musica-boton.musica-aviso { animation: none; } }
+@media (min-width: 1100px) { .musica-boton { top: auto; bottom: 26px; right: 24px; } }   /* en pantallas anchas va abajo a la derecha, sin tapar el contenido */

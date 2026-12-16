@@ -15,6 +15,12 @@
   var INICIO_B = 10;
   var $ = function (s) { return document.querySelector(s); };
 
+  /* Solo en computadora: en teléfonos y tablets no suena (no tiene sentido música en el celular de cada invitado, y en
+     iPhone el navegador no deja bajar el volumen por código, así que sonaría a todo volumen y sin fundidos). */
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  var prueba = new Audio(); prueba.volume = 0.5;
+  if (prueba.volume !== 0.5) return;
+
   function Voz(src, bucle) {
     var a = new Audio(src);
     a.preload = 'auto'; a.volume = 0; a.loop = false;
