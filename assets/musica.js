@@ -11,7 +11,7 @@
    un número más bajo adelanta el tramo épico a más tarde, uno más alto lo trae antes). */
 (function () {
   'use strict';
-  var VOL_A = 0.05, VOL_B = 0.09;
+  var VOL_A = 0.025, VOL_B = 0.045;
   var INICIO_B = 10;
   var $ = function (s) { return document.querySelector(s); };
 
